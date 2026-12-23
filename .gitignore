@@ -1,0 +1,17 @@
+# Local or sensitive data
+.env
+.env.*
+!.env.example
+config/local.php
+*.log
+logs/
+cache/
+tmp/
+uploads/
+backups/
+# Build/dependency folders
+/vendor/
+/node_modules/
+/dist/
+.DS_Store
+Thumbs.db

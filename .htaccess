@@ -1,8 +1,11 @@
 Options -Indexes
+
+# Prevent direct web access to application internals.
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(config|content|docs)/ - [F,L,NC]
+    RewriteRule ^(config|content|core|docs|tools|templates|plugins|sources)/ - [F,L,NC]
 </IfModule>
+
 <FilesMatch "^\.">
     Require all denied
 </FilesMatch>
