@@ -1,0 +1,19 @@
+name: PHP syntax check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    container: php:8.2-cli
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Lint all PHP files
+        run: |
+          find . -type f -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
