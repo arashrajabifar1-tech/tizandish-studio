@@ -1,0 +1,8 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|content|docs)/ - [F,L,NC]
+</IfModule>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
