@@ -26,6 +26,7 @@
         ?>
     </main>
     <?php include(THEME_DIR_PHP . 'footer.php'); ?>
+    <?php echo Theme::jquery(); ?>
     <?php echo Theme::jsBootstrap(); ?>
     <?php Theme::plugins('siteBodyEnd'); ?>
 </body>
