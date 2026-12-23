@@ -1,0 +1,10 @@
+{
+  "author": "Tizandish Studio",
+  "email": "",
+  "website": "https://github.com/arashrajabifar1-tech/tizandish-studio",
+  "version": "1.0.0",
+  "releaseDate": "2026-12-23",
+  "license": "MIT",
+  "compatible": "3.22",
+  "notes": "Persian RTL studio theme. No external CDN dependencies."
+}
