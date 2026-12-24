@@ -107,7 +107,10 @@ try {
         echo "Generated {$page}\n";
     }
 
-    file_put_contents($dist . '/404.html', renderPage($root, '404', 0));
+    $notFound = renderPage($root, '404', 0);
+    $baseTag = '<base href="' . htmlspecialchars($siteUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">';
+    $notFound = preg_replace('/<head>/', '<head>' . $baseTag, $notFound, 1) ?? $notFound;
+    file_put_contents($dist . '/404.html', $notFound);
     copyDirectory($root . '/assets', $dist . '/assets');
     file_put_contents($dist . '/.nojekyll', '');
     file_put_contents($dist . '/robots.txt', "User-agent: *\nAllow: /\nSitemap: {$siteUrl}sitemap.xml\n");
