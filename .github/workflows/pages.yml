@@ -1,0 +1,71 @@
+name: Build and publish Tizandish Studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Check PHP syntax
+        run: find . -type f -name '*.php' -not -path './.git/*' -not -path './dist/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Build static website from the existing PHP pages
+        run: php scripts/build-static.php
+
+      - name: Verify generated website
+        run: |
+          test -s dist/index.html
+          test -s dist/about/index.html
+          test -s dist/services/index.html
+          test -s dist/projects/index.html
+          test -s dist/library/index.html
+          test -s dist/contact/index.html
+          test -s dist/404.html
+          test -s dist/assets/css/style.css
+          grep -q 'کتابخانه تیزاندیش' dist/library/index.html
+          grep -q 'Bludit CMS' dist/library/index.html
+          grep -q '../assets/css/style.css' dist/library/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
