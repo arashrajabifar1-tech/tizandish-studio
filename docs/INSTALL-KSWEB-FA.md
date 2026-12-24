@@ -40,3 +40,14 @@ php scripts/build-static.php
 - نسخه PHP به دیتابیس، Composer، Node.js یا CDN نیاز ندارد.
 - اسکریپت ساخت استاتیک به PHP CLI و قابلیت `proc_open` نیاز دارد؛ GitHub Actions این محیط را فراهم می‌کند.
 - رمز، توکن یا اطلاعات خصوصی را به مخزن عمومی اضافه نکن.
+
+
+## فعال‌سازی انتشار آنلاین (فقط بار اول)
+
+1. در GitHub مخزن `tizandish-studio` را باز کن.
+2. وارد **Settings → Pages** شو.
+3. در بخش **Build and deployment**، مقدار **Source** را روی **GitHub Actions** قرار بده.
+4. پس از ادغام نسخه آماده انتشار در شاخه `main`، گردش‌کار `Build and publish Tizandish Studio` خروجی استاتیک را می‌سازد و منتشر می‌کند.
+5. نتیجه را از زبانه **Actions** و وضعیت محیط **github-pages** بررسی کن.
+
+GitHub Pages فایل PHP را اجرا نمی‌کند؛ به همین دلیل این پروژه با حفظ نسخه PHP برای KSWEB، از خروجی HTML استاتیک استفاده می‌کند.
