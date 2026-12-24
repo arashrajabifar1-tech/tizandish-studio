@@ -1,38 +1,40 @@
 # منابع آماده برای سایت تیزاندیش
 
-این فهرست لینک‌های رسمی و گزینه‌های بررسی‌شده است؛ سورس ثالث را بدون بررسی مجوز و امنیت کپی نمی‌کنیم.
+کتابخانه قابل جست‌وجوی سایت از فایل `content/resources.php` تغذیه می‌شود. صفحه کتابخانه، لینک‌های رسمی منابع را نشان می‌دهد؛ سورس ثالث را بدون بررسی مجوز و امنیت کپی یا بازتوزیع نمی‌کنیم.
 
 ## CMSهای PHP
 
-- **Bludit** — انتخاب اول برای افزودن پنل مدیریت محتوا؛ Flat-file و مبتنی بر JSON، بدون نیاز به دیتابیس؛ نسخه رسمی قابل دریافت 3.22.0 و نیازمند PHP 8.0+: https://github.com/bludit/bludit
-- **WonderCMS** — بسیار کوچک و ساده برای سایت معرفی؛ یک مدیر دارد و برای چند نقش کاربری مناسب نیست؛ PHP 7.4+، cURL، mbstring و Zip: https://github.com/WonderCMS/wondercms
-- **Grav** — CMS قدرتمند فایل‌محور؛ نسخه فعلی به PHP 8.3+ نیاز دارد و با PHP 8.2 فعلی KSWEB سازگار نیست: https://github.com/getgrav/grav
+- **Bludit** — انتخاب پیشنهادی برای بررسی پنل مدیریت سبک و فایل‌محور: https://github.com/bludit/bludit
+- **WonderCMS** — گزینه بسیار کوچک برای وب‌سایت‌های ساده: https://github.com/WonderCMS/wondercms
+- **Grav** — CMS فایل‌محور با اکوسیستم بزرگ‌تر قالب و افزونه: https://github.com/getgrav/grav
 
-## قالب‌های Bludit
+## قالب‌ها و رابط کاربری
 
-- فهرست رسمی: https://themes.bludit.com/
-- Nimbus: سبک و واکنش‌گرا، اما صفحه رسمی آخرین به‌روزرسانی را 2024-04-19 درج کرده؛ قبل از نصب سازگاری را بررسی کن: https://themes.bludit.com/theme/nimbus
-- Editorial: مناسب مجله و وبلاگ؛ مجوز درج‌شده CCA 3.0، نیازمند بررسی شرایط انتساب: https://themes.bludit.com/theme/editorial
-- قالب سفارشی تیزاندیش در این مخزن اولویت دارد. قالب Arok به دلیل محدودیت مجوز بازتوزیع در این مخزن بسته‌بندی نشده است.
+- قالب‌های رسمی Bludit: https://themes.bludit.com/
+- Start Bootstrap: https://startbootstrap.com/
+- HTML5 UP: https://html5up.net/
+- Tabler: https://github.com/tabler/tabler
+- AdminLTE: https://github.com/ColorlibHQ/AdminLTE
 
-## افزونه‌های Bludit
+## افزونه‌ها و ابزارها
 
-- **Admin RTL** — راست‌چین کردن پنل مدیریت Bludit 3.22 برای فارسی/عربی.
-- **Better Search** — جست‌وجوی بهتر با پشتیبانی فارسی و عربی.
-- **Auto Sitemap / Sitemap** — ساخت نقشه سایت؛ فقط یکی را انتخاب کن.
-- **Internal Linker** — بهبود پیوندهای داخلی محتوا.
-- **Plugin Manager** — مدیریت نصب ZIP؛ بعد از بررسی سطح دسترسی نصب شود.
-- **GitHub Sync** — نسخه‌برداری نوشته‌ها در GitHub؛ توکن را هرگز در مخزن قرار نده.
-- **Contact3** — فرم تماس؛ ضداسپم و ارسال ایمیل را پیش از استفاده آزمایش کن.
-
-فهرست رسمی افزونه‌ها: https://plugins.bludit.com/
+- افزونه‌های رسمی Bludit: https://plugins.bludit.com/
+- Pico CSS: https://github.com/picocss/pico
 
 ## قواعد انتخاب و نصب
 
-1. تاریخ آخرین به‌روزرسانی و سازگاری با PHP و Bludit 3.x را بررسی کن.
-2. فایل LICENSE و مجوز فونت، عکس و assetها را بخوان.
-3. ابتدا در نسخه آزمایشی نصب و تست کن.
-4. افزونه‌های هم‌پوشان یا سنگین را هم‌زمان نصب نکن.
+1. تاریخ آخرین به‌روزرسانی، نسخه و سازگاری با PHP و CMS را بررسی کن.
+2. فایل LICENSE و مجوز فونت، عکس، آیکون و assetها را بخوان.
+3. ابتدا در نسخه آزمایشی نصب و تست کن؛ افزونه‌ها دسترسی بالقوه به محتوا و فایل‌های سایت دارند.
+4. ابزارهای هم‌پوشان یا سنگین را هم‌زمان نصب نکن.
 5. اگر مجوز بازتوزیع اجازه نمی‌دهد، فقط لینک رسمی و دستور نصب را نگه دار.
+6. توکن GitHub یا اطلاعات ورود را داخل کد سایت، مخزن عمومی یا فایل‌های قابل دانلود قرار نده.
 
-مستندات: https://docs.bludit.com/en/ ، https://docs.bludit.com/en/themes/theme-basics ، https://docs.bludit.com/en/plugins/plugin-basics
+## معماری کتابخانه
+
+- داده‌ها: `content/resources.php`
+- صفحه نمایش و فیلترها: بخش `library` در `index.php`
+- جست‌وجو و فیلتر سمت مرورگر: `assets/js/app.js`
+- استایل کارت‌ها و فیلترها: `assets/css/style.css`
+
+مستندات رسمی Bludit: https://docs.bludit.com/en/
