@@ -18,7 +18,7 @@
 
 https://arashrajabifar1-tech.github.io/tizandish-studio/
 
-انتشار آنلاین پس از ادغام تغییرات در شاخه `main` و موفقیت گردش‌کار GitHub Pages انجام می‌شود. تا پیش از موفقیت Deploy، این نشانی را نباید فعال‌شده فرض کرد.
+برای فعال‌کردن انتشار در بار اول، در مخزن GitHub به **Settings → Pages → Build and deployment → Source** برو و گزینه **GitHub Actions** را انتخاب کن. سپس پس از ادغام تغییرات در شاخه `main`، گردش‌کار انتشار اجرا می‌شود. تا پیش از موفقیت Deploy، این نشانی را نباید فعال‌شده فرض کرد.
 
 ## اجرای نسخه PHP در KSWEB
 
