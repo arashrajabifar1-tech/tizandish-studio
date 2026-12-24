@@ -6,5 +6,6 @@ return [
  'email'=>'',
  'telegram'=>'',
  'instagram'=>'',
+ 'rubika'=>'https://rubika.ir/Tizandish_studio',
  'github'=>'https://github.com/arashrajabifar1-tech',
 ];
