@@ -2,7 +2,7 @@ name: Build and publish Tizandish Studio
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/website-launch]
   pull_request:
     branches: [main]
   workflow_dispatch:
