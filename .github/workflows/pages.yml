@@ -46,6 +46,7 @@ jobs:
           grep -q 'کتابخانه تیزاندیش' dist/library/index.html
           grep -q 'Bludit CMS' dist/library/index.html
           grep -q '../assets/css/style.css' dist/library/index.html
+          php scripts/verify-static.php
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
